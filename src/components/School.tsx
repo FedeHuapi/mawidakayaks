@@ -1,6 +1,11 @@
 import { AnimateIn } from "./AnimateIn";
 import { PhotoCarouselBg } from "./PhotoCarouselBg";
 import { Clock, Users, Package } from "lucide-react";
+import { BUSINESS } from "../lib/site";
+
+const schoolWhatsappURL = `https://api.whatsapp.com/send?phone=${BUSINESS.whatsappNumber}&text=${encodeURIComponent(
+    "¡Hola Mawida! Quiero consultar por la Escuela de Kayak."
+)}`;
 
 const cardPhotos = [
     "/gallery/kayak-pov.jpg",
@@ -65,9 +70,14 @@ export function School() {
                                     </div>
                                 </div>
                             </div>
-                            <button className="bg-amber-400 hover:bg-amber-300 text-lago-noche px-8 py-3.5 rounded-xl font-semibold transition-all duration-300 hover:shadow-lg hover:shadow-amber-500/30 hover:-translate-y-0.5 self-start text-sm tracking-wide">
+                            <a
+                                href={schoolWhatsappURL}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-block bg-amber-400 hover:bg-amber-300 text-lago-noche px-8 py-3.5 rounded-xl font-semibold transition-all duration-300 hover:shadow-lg hover:shadow-amber-500/30 hover:-translate-y-0.5 self-start text-sm tracking-wide"
+                            >
                                 Consultar cupos disponibles
-                            </button>
+                            </a>
                         </div>
                     </div>
                 </AnimateIn>

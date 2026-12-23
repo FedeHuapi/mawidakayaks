@@ -19,7 +19,7 @@ const faqs = [
     },
     {
         q: "¿Necesito tener experiencia previa?",
-        a: "No. La Expedición Quillahue (2hs) y la Expedición Isla Lepen (4hs) son ideales para personas sin experiencia. Para la Expedición Lago Moquehue (6hs) recomendamos haber remado al menos una vez antes.",
+        a: "No. Isla Lepén (1:30 h) e Isla y Mates (3 h) son ideales para personas sin experiencia. Para el Full Day (6 h) recomendamos haber remado al menos una vez antes.",
     },
     {
         q: "¿Cómo confirmo y pago mi reserva?",

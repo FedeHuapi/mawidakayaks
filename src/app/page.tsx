@@ -40,7 +40,7 @@ export default function Home() {
             Remá el lago Moquehue
           </h1>
           <p className="hero-animate hero-animate-3 mt-4 mb-9 max-w-md text-center text-white/90 text-base md:text-lg leading-relaxed [text-shadow:0_1px_12px_rgba(2,20,30,0.6)]">
-            Salidas guiadas de 2 a 6 horas en Villa Pehuenia, con todo el equipo incluido
+            Salidas guiadas de 1:30 a 6 horas en Villa Pehuenia, con todo el equipo incluido
           </p>
           <a
             href="#expediciones"

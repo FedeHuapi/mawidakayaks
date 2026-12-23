@@ -23,14 +23,12 @@ const badgeStyles: Record<string, string> = {
     "Más popular": "bg-cyan-500 text-white",
     "Principiantes": "bg-emerald-100 text-emerald-700",
     "Experiencia completa": "bg-amber-100 text-amber-700",
-    "Nueva": "bg-violet-100 text-violet-700",
 };
 
 const extraDetails: Record<number, string[]> = {
-    1: ["Equipo incluido (kayak + remo + chaleco)", "Guía bilingüe", "Apto para mayores de 10 años"],
-    2: ["Snack a bordo incluido", "Parada en Isla Lepen", "Fotografías del recorrido"],
-    3: ["Almuerzo en la costa incluido", "Recorrido completo por el lago", "Apto para todos los niveles"],
-    4: ["Detalles disponibles próximamente"],
+    1: ["Equipo completo incluido (kayak, remo, chaleco)", "Guía certificado + charla técnica antes de salir", "Seguro y botiquín incluidos"],
+    2: ["Parada de 20 minutos con mates", "Podés sumar una picada opcional", "Equipo, guía y seguro incluidos"],
+    3: ["Almuerzo incluido en el Arroyo El Blanco", "El recorrido más largo del día", "Equipo, guía y seguro incluidos"],
 };
 
 export function BookingCard({ exp }: BookingCardProps) {
@@ -47,7 +45,7 @@ export function BookingCard({ exp }: BookingCardProps) {
     return (
         <div
             id={exp.slug}
-            className="group relative bg-white rounded-3xl shadow-sm border border-slate-100 overflow-hidden hover:shadow-xl hover:shadow-slate-200/60 transition-all duration-300 hover:-translate-y-1.5 cursor-pointer h-full flex flex-col"
+            className="group relative bg-white rounded-3xl shadow-sm border border-slate-100 overflow-hidden transition-all duration-300 cursor-pointer h-full flex flex-col"
             onClick={() => setShowDetails((prev) => !prev)}
         >
             {/* Foto */}
@@ -82,7 +80,7 @@ export function BookingCard({ exp }: BookingCardProps) {
                 <div
                     id={`${exp.slug}-detalles`}
                     aria-hidden={!showDetails}
-                    className={`overflow-hidden transition-all duration-300 ${showDetails ? "max-h-40 opacity-100 mb-4" : "max-h-0 opacity-0"}`}
+                    className={`overflow-hidden transition-all duration-300 ${showDetails ? "max-h-60 opacity-100 mb-4" : "max-h-0 opacity-0"}`}
                 >
                     <ul className="space-y-1.5 bg-slate-50 rounded-xl p-4">
                         {extraDetails[exp.id]?.map((d) => (
