@@ -20,10 +20,9 @@ const footerSections = [
     {
         title: "Expediciones",
         links: [
-            { label: "Quillahue", href: "#expedicion-quillahue" },
-            { label: "Isla Lepen", href: "#expedicion-isla-lepen" },
-            { label: "Lago Moquehue", href: "#expedicion-lago-moquehue" },
-            { label: "Bella Durmiente", href: "#expedicion-bella-durmiente" },
+            { label: "Isla Lepén", href: "#expedicion-isla-lepen" },
+            { label: "Isla y Mates", href: "#expedicion-isla-y-mates" },
+            { label: "Full Day", href: "#expedicion-full-day" },
         ],
     },
     {

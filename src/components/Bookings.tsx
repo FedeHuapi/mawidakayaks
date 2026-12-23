@@ -5,39 +5,30 @@ import { ResponsiveVideoBg } from './ResponsiveVideoBg';
 const expeditions = [
     {
         id: 1,
-        slug: "expedicion-quillahue",
-        name: "Expedición Quillahue",
-        duration: "2 horas",
-        description: "Remada tranquila por el lago, ideal para principiantes",
+        slug: "expedicion-isla-lepen",
+        name: "Isla Lepén",
+        duration: "1:30 h",
+        description: "Remada tranquila hasta la isla, ideal para la primera salida",
         badge: "Principiantes",
         photo: "/gallery/kayak-duo-reflejo.jpg",
     },
     {
         id: 2,
-        slug: "expedicion-isla-lepen",
-        name: "Expedición Isla Lepen",
-        duration: "4 horas",
-        description: "Recorrido completo con parada en isla secreta",
+        slug: "expedicion-isla-y-mates",
+        name: "Isla y Mates",
+        duration: "3 h",
+        description: "Vuelta a la Isla Lepén, con parada para unos mates",
         badge: "Más popular",
         photo: "/gallery/kayak-aerea.jpg",
     },
     {
         id: 3,
-        slug: "expedicion-lago-moquehue",
-        name: "Expedición Lago Moquehue",
-        duration: "6 horas",
-        description: "Aventura completa + almuerzo en la costa",
+        slug: "expedicion-full-day",
+        name: "Full Day",
+        duration: "6 h",
+        description: "De Isla Lepén al Arroyo El Blanco, con almuerzo incluido",
         badge: "Experiencia completa",
         photo: "/gallery/kayak-pov-remo.jpg",
-    },
-    {
-        id: 4,
-        slug: "expedicion-bella-durmiente",
-        name: "Expedición Bella Durmiente",
-        duration: "3 horas",
-        description: "Próximamente más detalles de esta nueva salida",
-        badge: "Nueva",
-        photo: "/gallery/kayak-solo-volcan.jpg",
     },
 ];
 
@@ -78,7 +69,7 @@ export function Bookings() {
                     </p>
                 </AnimateIn>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 items-start">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 items-start max-w-5xl mx-auto">
                     {expeditions.map((exp, i) => (
                         <AnimateIn key={exp.id} delay={i * 120}>
                             <BookingCard exp={exp} />
