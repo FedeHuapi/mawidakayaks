@@ -17,10 +17,6 @@
   --color-bruma: #DDEBE7;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
 
 body {
   margin: 0;

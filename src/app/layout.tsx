@@ -89,7 +89,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="es" suppressHydrationWarning className="scroll-smooth">
+    <html lang="es" suppressHydrationWarning>
       <body className={`${inter.className} min-h-screen antialiased bg-white`} suppressHydrationWarning>
         <script
           type="application/ld+json"

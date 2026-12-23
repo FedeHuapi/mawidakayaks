@@ -61,6 +61,7 @@ export function Reviews() {
     const dragDeltaX = useRef(0);
 
     const handlePointerDown = (e: React.PointerEvent) => {
+        if ((e.target as HTMLElement).closest("button")) return;
         dragStartX.current = e.clientX;
         dragDeltaX.current = 0;
         setPaused(true);
