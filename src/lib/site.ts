@@ -14,7 +14,7 @@ export const BUSINESS = {
     name: "Mawida",
     fullName: "Mawida | Expediciones y Escuela de Kayak",
     description:
-        "Salidas guiadas en kayak de 2 a 6 horas por el lago Moquehue, en Villa Pehuenia (Neuquén, Patagonia). Equipo incluido, grupos reducidos y escuela de kayak en verano.",
+        "Salidas guiadas en kayak de 1:30 a 6 horas por el lago Moquehue, en Villa Pehuenia (Neuquén, Patagonia). Equipo incluido, grupos reducidos y escuela de kayak en verano.",
     // Formato internacional E.164, para "tel:" y como base del link de WhatsApp.
     phoneE164: "+5492993266379",
     // Mismo número sin "+", como lo pide la API de WhatsApp (wa.me / api.whatsapp.com).
