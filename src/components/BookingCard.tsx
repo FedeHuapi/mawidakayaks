@@ -11,6 +11,7 @@ interface Expedition {
     name: string;
     duration: string;
     description: string;
+    audience?: string;
     badge?: string;
     photo: string;
 }
@@ -20,9 +21,9 @@ interface BookingCardProps {
 }
 
 const badgeStyles: Record<string, string> = {
-    "Más popular": "bg-cyan-500 text-white",
-    "Principiantes": "bg-emerald-100 text-emerald-700",
-    "Experiencia completa": "bg-amber-100 text-amber-700",
+    "Más elegida": "bg-sol text-lago-noche",
+    "Principiantes": "bg-cielo/30 text-lago-noche",
+    "Experiencia completa": "bg-tierra/30 text-lago-noche",
 };
 
 const extraDetails: Record<number, string[]> = {
@@ -42,10 +43,14 @@ export function BookingCard({ exp }: BookingCardProps) {
         window.open(whatsappURL, "_blank", "noopener,noreferrer");
     };
 
+    const featured = exp.badge === "Más elegida";
+
     return (
         <div
             id={exp.slug}
-            className="group relative bg-white rounded-3xl shadow-sm border border-slate-100 overflow-hidden transition-all duration-300 cursor-pointer h-full flex flex-col"
+            className={`group relative bg-white rounded-3xl shadow-sm overflow-hidden transition-all duration-300 cursor-pointer h-full flex flex-col ${
+                featured ? "border-2 border-sol md:-translate-y-2 shadow-lg shadow-tierra/10" : "border border-slate-100"
+            }`}
             onClick={() => setShowDetails((prev) => !prev)}
         >
             {/* Foto */}
@@ -61,7 +66,7 @@ export function BookingCard({ exp }: BookingCardProps) {
                 {exp.badge && (
                     <div className="absolute top-4 left-4">
                         <span className={`text-xs font-semibold px-3 py-1 rounded-full ${badgeClass}`}>
-                            {exp.badge}
+                            {featured ? `★ ${exp.badge}` : exp.badge}
                         </span>
                     </div>
                 )}
@@ -73,7 +78,10 @@ export function BookingCard({ exp }: BookingCardProps) {
             </div>
 
             <div className="p-6 flex flex-col flex-1">
-                <h3 className="text-xl font-bold text-slate-800 leading-tight mb-2">{exp.name}</h3>
+                <h3 className="text-xl font-bold text-slate-800 leading-tight mb-1">{exp.name}</h3>
+                {exp.audience && (
+                    <p className="text-tierra text-xs font-semibold mb-2">{exp.audience}</p>
+                )}
                 <p className="text-slate-500 text-sm mb-4 leading-relaxed">{exp.description}</p>
 
                 {/* Detalles expandibles */}
@@ -85,7 +93,7 @@ export function BookingCard({ exp }: BookingCardProps) {
                     <ul className="space-y-1.5 bg-slate-50 rounded-xl p-4">
                         {extraDetails[exp.id]?.map((d) => (
                             <li key={d} className="flex items-start gap-2 text-sm text-slate-600">
-                                <span className="text-cyan-500 font-bold shrink-0">✓</span>
+                                <span className="text-lago font-bold shrink-0">✓</span>
                                 {d}
                             </li>
                         ))}
@@ -109,9 +117,9 @@ export function BookingCard({ exp }: BookingCardProps) {
                 <div className="pt-4 border-t border-slate-100 mt-auto">
                     <button
                         onClick={handleReserve}
-                        className="w-full bg-amber-400 hover:bg-amber-300 text-lago-noche font-semibold text-sm px-5 py-2.5 rounded-xl transition-all duration-300 hover:shadow-md hover:shadow-amber-500/30 border border-amber-400 hover:border-amber-300 flex items-center justify-center gap-1.5 cursor-pointer"
+                        className="w-full bg-sol hover:bg-sol/80 text-lago-noche font-semibold text-sm px-5 py-2.5 rounded-xl transition-all duration-300 hover:shadow-md hover:shadow-tierra/30 border border-sol flex items-center justify-center gap-1.5 cursor-pointer"
                     >
-                        Consultar por WhatsApp →
+                        Reservar {exp.name} →
                     </button>
                 </div>
             </div>

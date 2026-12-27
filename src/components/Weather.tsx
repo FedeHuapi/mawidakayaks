@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
+import Image from "next/image";
 import { Wind, Sun, Cloud, CloudRain, CloudSnow, Thermometer, CheckCircle, AlertTriangle } from "lucide-react";
 import { AnimateIn } from "./AnimateIn";
 
@@ -18,7 +19,7 @@ function getCondition(code: number, wind: number) {
 }
 
 function WeatherIcon({ code }: { code: number }) {
-    if (code === 0 || code === 1) return <Sun size={44} className="text-amber-400" />;
+    if (code === 0 || code === 1) return <Sun size={44} className="text-sol" />;
     if (code <= 3)                return <Cloud size={44} className="text-slate-400" />;
     if (code >= 71 && code <= 77) return <CloudSnow size={44} className="text-blue-300" />;
     if (code >= 61)               return <CloudRain size={44} className="text-blue-400" />;
@@ -63,6 +64,14 @@ export function Weather() {
 
     return (
         <section className="relative py-16 bg-lago-noche overflow-hidden">
+            <Image
+                src="/gallery/araucaria-lago.jpg"
+                alt="Araucaria junto al lago, cerca de Villa Pehuenia"
+                fill
+                className="object-cover"
+                sizes="100vw"
+            />
+            <div className="absolute inset-0 bg-gradient-to-b from-lago-noche/70 via-lago-noche/60 to-lago-noche/90" />
             <div className="relative z-10 max-w-5xl mx-auto px-4">
                 <AnimateIn variant="fade">
                     <div className="flex flex-col md:flex-row items-center justify-between gap-10">
@@ -87,7 +96,7 @@ export function Weather() {
                                     </div>
                                 </div>
                                 <div className="flex items-center gap-4">
-                                    <Wind size={36} className="text-cyan-400" />
+                                    <Wind size={36} className="text-cielo" />
                                     <div>
                                         <p className="text-4xl font-bold text-white">{weather.windspeed} <span className="text-lg font-normal">km/h</span></p>
                                         <p className="text-slate-400 text-xs uppercase tracking-wide">Viento</p>

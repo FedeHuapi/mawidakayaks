@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 interface ResponsiveVideoBgProps {
     desktopSrc: string;
@@ -8,6 +8,11 @@ interface ResponsiveVideoBgProps {
     desktopPoster: string;
     mobilePoster: string;
     className?: string;
+    /** true = cargar de inmediato (Hero, siempre visible al entrar).
+     *  false (default) = esperar a estar cerca del viewport antes de pedir
+     *  el video, para no competir por datos con el video del Hero en
+     *  conexiones móviles débiles. */
+    priority?: boolean;
 }
 
 const MOBILE_QUERY = "(max-width: 767px)";
@@ -26,9 +31,28 @@ function getServerSnapshot() {
     return null;
 }
 
-export function ResponsiveVideoBg({ desktopSrc, mobileSrc, desktopPoster, mobilePoster, className }: ResponsiveVideoBgProps) {
+export function ResponsiveVideoBg({ desktopSrc, mobileSrc, desktopPoster, mobilePoster, className, priority = false }: ResponsiveVideoBgProps) {
     const isMobile = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
     const videoRef = useRef<HTMLVideoElement>(null);
+    const containerRef = useRef<HTMLDivElement>(null);
+    const [shouldLoad, setShouldLoad] = useState(priority);
+
+    useEffect(() => {
+        if (shouldLoad) return;
+        const el = containerRef.current;
+        if (!el) return;
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                if (entry.isIntersecting) {
+                    setShouldLoad(true);
+                    observer.disconnect();
+                }
+            },
+            { rootMargin: "600px" }
+        );
+        observer.observe(el);
+        return () => observer.disconnect();
+    }, [shouldLoad]);
 
     useEffect(() => {
         const video = videoRef.current;
@@ -37,22 +61,31 @@ export function ResponsiveVideoBg({ desktopSrc, mobileSrc, desktopPoster, mobile
         tryPlay();
         video.addEventListener("loadeddata", tryPlay);
         return () => video.removeEventListener("loadeddata", tryPlay);
-    }, [isMobile]);
+    }, [isMobile, shouldLoad]);
 
     if (isMobile === null) return null;
 
+    const poster = isMobile ? mobilePoster : desktopPoster;
+
     return (
-        <video
-            key={isMobile ? "mobile" : "desktop"}
-            ref={videoRef}
-            autoPlay
-            loop
-            muted
-            playsInline
-            poster={isMobile ? mobilePoster : desktopPoster}
-            className={className}
-        >
-            <source src={isMobile ? mobileSrc : desktopSrc} type="video/mp4" />
-        </video>
+        <div ref={containerRef} className={className}>
+            {shouldLoad ? (
+                <video
+                    key={isMobile ? "mobile" : "desktop"}
+                    ref={videoRef}
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    poster={poster}
+                    className="w-full h-full object-cover"
+                >
+                    <source src={isMobile ? mobileSrc : desktopSrc} type="video/mp4" />
+                </video>
+            ) : (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={poster} alt="" className="w-full h-full object-cover" />
+            )}
+        </div>
     );
 }

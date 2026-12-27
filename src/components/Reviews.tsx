@@ -87,14 +87,20 @@ export function Reviews() {
         <section className="relative py-24 bg-bruma overflow-hidden">
             <div className="relative z-10 max-w-3xl mx-auto px-4">
                 <AnimateIn className="text-center mb-16">
-                    <span className="text-cyan-600 text-xs font-semibold tracking-[0.2em] uppercase">Lo que dicen nuestros clientes</span>
-                    <h2 className="font-kg text-4xl md:text-5xl text-lago-noche mt-3 mb-4">Reseñas</h2>
-                    <div className="flex items-center justify-center gap-3">
-                        <div className="h-px w-12 bg-slate-200" />
-                        <div className="h-1 w-8 bg-cyan-500 rounded-full" />
-                        <div className="h-px w-12 bg-slate-200" />
-                    </div>
+                    <h2 className="font-kg text-4xl md:text-5xl text-lago-noche mb-4">Reseñas</h2>
+                    <div className="w-16 h-px bg-slate-300 mx-auto" />
                 </AnimateIn>
+
+                {/* Todas las reseñas en el HTML desde el primer render (buscadores y
+                    lectores de pantalla no ejecutan el carrusel con JS) — visualmente
+                    oculto, el carrusel de abajo sigue mostrando una por vez. */}
+                <ul className="sr-only">
+                    {reviews.map((r) => (
+                        <li key={r.name + r.date}>
+                            {r.name} — {r.stars} estrellas — {r.date} — {r.text}
+                        </li>
+                    ))}
+                </ul>
 
                 <AnimateIn variant="fade">
                     <div
@@ -110,8 +116,8 @@ export function Reviews() {
                         style={{ touchAction: "pan-y" }}
                     >
                         {/* Card */}
-                        <div key={current} className="review-fade bg-white rounded-3xl shadow-sm border border-slate-100 px-10 py-12 md:px-16 md:py-14 text-center select-none cursor-grab active:cursor-grabbing">
-                            <Quote size={36} className="text-cyan-100 mx-auto mb-6" />
+                        <div key={current} className="review-fade bg-white rounded-3xl shadow-xl shadow-lago-profundo/10 border border-slate-200 px-10 py-12 md:px-16 md:py-14 text-center select-none cursor-grab active:cursor-grabbing">
+                            <Quote size={36} className="text-lago-profundo/20 mx-auto mb-6" />
                             <p className="text-slate-600 text-lg md:text-xl leading-relaxed mb-8 italic">
                                 &ldquo;{reviews[current].text}&rdquo;
                             </p>
@@ -158,7 +164,7 @@ export function Reviews() {
                             >
                                 <span
                                     className={`block rounded-full transition-all duration-300 ${
-                                        i === current ? "w-6 h-2 bg-cyan-500" : "w-2 h-2 bg-lago group-hover:bg-lago-noche"
+                                        i === current ? "w-6 h-2 bg-lago-profundo" : "w-2 h-2 bg-lago group-hover:bg-lago-noche"
                                     }`}
                                 />
                             </button>
