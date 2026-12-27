@@ -23,7 +23,7 @@ const faqs = [
     },
     {
         q: "¿Cómo confirmo y pago mi reserva?",
-        a: "Hacé click en 'Reservar' en la expedición que te interese. Te contactamos por WhatsApp en menos de 24 horas para confirmar fecha, horario y método de pago. Aceptamos transferencia y efectivo.",
+        a: "Hacé click en 'Reservar' en la excursión que te interese — te lleva directo a WhatsApp con el mensaje ya armado. Te contactamos en menos de 24 horas para confirmar fecha, horario y método de pago. Aceptamos transferencia y efectivo.",
     },
     {
         q: "¿Cuántas personas van por salida?",
@@ -50,13 +50,8 @@ export function FAQ() {
             </svg>
             <div className="relative z-10 max-w-3xl mx-auto px-4">
                 <AnimateIn className="text-center mb-14">
-                    <span className="text-cyan-50 text-xs font-semibold tracking-[0.2em] uppercase">Todo lo que necesitás saber</span>
-                    <h2 className="font-kg text-4xl md:text-5xl text-white mt-3 mb-4">Preguntas frecuentes</h2>
-                    <div className="flex items-center justify-center gap-3">
-                        <div className="h-px w-12 bg-white/20" />
-                        <div className="h-1 w-8 bg-cyan-400 rounded-full" />
-                        <div className="h-px w-12 bg-white/20" />
-                    </div>
+                    <h2 className="font-kg text-4xl md:text-5xl text-white mb-4">Preguntas frecuentes</h2>
+                    <div className="w-16 h-px bg-white/25 mx-auto" />
                 </AnimateIn>
 
                 <div className="space-y-3">
@@ -64,7 +59,7 @@ export function FAQ() {
                         <AnimateIn key={i} delay={i * 60}>
                             <div
                                 className={`border rounded-2xl overflow-hidden transition-colors duration-200 ${
-                                    open === i ? "bg-lago-noche/45 border-cyan-300/55" : "bg-lago-noche/30 border-white/25"
+                                    open === i ? "bg-lago-noche/45 border-sol/55" : "bg-lago-noche/30 border-white/25"
                                 }`}
                             >
                                 <button
@@ -75,7 +70,7 @@ export function FAQ() {
                                 >
                                     <span className="font-semibold text-white pr-4 leading-snug">{faq.q}</span>
                                     {open === i
-                                        ? <Minus size={18} className="text-cyan-300 shrink-0" />
+                                        ? <Minus size={18} className="text-sol shrink-0" />
                                         : <Plus size={18} className="text-white/70 shrink-0" />
                                     }
                                 </button>

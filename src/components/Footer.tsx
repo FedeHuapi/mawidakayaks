@@ -57,7 +57,7 @@ export function Footer() {
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     aria-label={name}
-                                    className="w-9 h-9 rounded-full bg-white/10 hover:bg-cyan-400 flex items-center justify-center transition-colors duration-200"
+                                    className="w-9 h-9 rounded-full bg-white/10 hover:bg-cielo flex items-center justify-center transition-colors duration-200"
                                 >
                                     <Image src={icon} alt="" width={16} height={16} className="w-4 h-4 brightness-0 invert" />
                                 </a>
@@ -73,7 +73,7 @@ export function Footer() {
                                         <a
                                             href={href}
                                             onClick={handleAnchorClick}
-                                            className="inline-block text-slate-400 hover:text-cyan-400 hover:scale-105 transition-all duration-200"
+                                            className="inline-block text-slate-400 hover:text-cielo hover:scale-105 transition-all duration-200"
                                         >
                                             {label}
                                         </a>
@@ -87,8 +87,8 @@ export function Footer() {
                         <ul className="space-y-2.5 text-sm text-slate-400">
                             {contactInfo.map(({ icon: Icon, text, href }) => (
                                 <li key={text} className="flex items-center gap-2.5">
-                                    <Icon size={15} className="text-cyan-400 shrink-0" />
-                                    {href ? <a href={href} className="hover:text-cyan-400 transition-colors duration-200">{text}</a> : text}
+                                    <Icon size={15} className="text-cielo shrink-0" />
+                                    {href ? <a href={href} className="hover:text-cielo transition-colors duration-200">{text}</a> : text}
                                 </li>
                             ))}
                         </ul>
@@ -108,7 +108,7 @@ export function Footer() {
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     aria-label={name}
-                                    className="w-9 h-9 rounded-full bg-white/10 hover:bg-cyan-400 flex items-center justify-center transition-colors duration-200"
+                                    className="w-9 h-9 rounded-full bg-white/10 hover:bg-cielo flex items-center justify-center transition-colors duration-200"
                                 >
                                     <Image src={icon} alt="" width={16} height={16} className="w-4 h-4 brightness-0 invert" />
                                 </a>
@@ -124,7 +124,7 @@ export function Footer() {
                             >
                                 {title}
                                 <span
-                                    className="text-cyan-400 text-xs transition-transform duration-200"
+                                    className="text-cielo text-xs transition-transform duration-200"
                                     style={{ transform: openSection === title ? "rotate(180deg)" : "rotate(0deg)" }}
                                 >
                                     ▼
@@ -135,7 +135,7 @@ export function Footer() {
                                     <ul className="space-y-2 text-sm">
                                         {links.map(({ label, href }) => (
                                             <li key={label}>
-                                                <a href={href} onClick={handleAnchorClick} className="text-slate-400 hover:text-cyan-400 transition-colors duration-200">
+                                                <a href={href} onClick={handleAnchorClick} className="text-slate-400 hover:text-cielo transition-colors duration-200">
                                                     {label}
                                                 </a>
                                             </li>
@@ -153,7 +153,7 @@ export function Footer() {
                         >
                             Contacto
                             <span
-                                className="text-cyan-400 text-xs transition-transform duration-200"
+                                className="text-cielo text-xs transition-transform duration-200"
                                 style={{ transform: openSection === "Contacto" ? "rotate(180deg)" : "rotate(0deg)" }}
                             >
                                 ▼
@@ -164,7 +164,7 @@ export function Footer() {
                                 <ul className="space-y-2.5 text-sm text-slate-400">
                                     {contactInfo.map(({ icon: Icon, text }) => (
                                         <li key={text} className="flex items-center gap-2.5">
-                                            <Icon size={15} className="text-cyan-400 shrink-0" />
+                                            <Icon size={15} className="text-cielo shrink-0" />
                                             {text}
                                         </li>
                                     ))}

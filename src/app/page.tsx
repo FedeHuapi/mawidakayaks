@@ -21,7 +21,8 @@ export default function Home() {
           mobileSrc="/gallery/hero-bg-mobile.mp4"
           desktopPoster="/gallery/hero-bg-poster.jpg"
           mobilePoster="/gallery/hero-bg-mobile-poster.jpg"
-          className="absolute inset-0 w-full h-full object-cover"
+          className="absolute inset-0 w-full h-full"
+          priority
         />
         <div className="absolute inset-0 bg-gradient-to-b from-lago-profundo/50 via-lago-noche/20 to-lago-noche/75" />
 

@@ -15,6 +15,14 @@
   --color-lago-profundo: #2F6B72;
   --color-lago-noche: #0E2A2F;
   --color-bruma: #DDEBE7;
+
+  /* Acentos sacados del logo: crema (arena), terracota (tierra),
+     dorado (sol) y celeste agua (cielo). Reemplazan al cyan/amber/emerald
+     genéricos de Tailwind que no tenían relación con la marca. */
+  --color-arena: #CCCCB4;
+  --color-tierra: #C09054;
+  --color-sol: #FCE478;
+  --color-cielo: #90C0D8;
 }
 
 
